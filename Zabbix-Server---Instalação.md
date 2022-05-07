@@ -204,6 +204,158 @@ A senha do usuário zabbix é o: Z@bbix123
 
 Depois de instalar é só nevegar no IP de sua máquina e entrar no diretório do Zabbix para acessar o seu sistema.
 
+# Mudar o idioma da interface Web do Zabbix
+
+- locale -a
+
+- cat /usr/share/i18n/SUPPORTED
+
+- locale-gen pt_BR.UTF-8
+
+- dpkg-reconfigure locales
+
+- systemctl restart apache2
+
+# Instalando e usando o Grafana no Zabbix
+
+https://grafana.com/
+
+http://play.grafana-zabbix.org/ 
+
+https://grafana.com/grafana/download?platform=linux
+
+- wget https://dl.grafana.com/oss/release/grafana_7.1.2_amd64.deb 
+
+- apt-get install -y adduser libfontconfig
+
+- dpkg -i grafana_*_amd64.deb
+
+Inicie o Grafana com o comando abaixo:
+
+- sudo /bin/systemctl daemon-reload
+- sudo /bin/systemctl enable grafana-server
+
+- sudo /bin/systemctl start grafana-server
+
+- grafana-cli plugins list-remote
+
+- grafana-cli plugins list-remote | grep zabbix
+
+- grafana-cli plugins install alexanderzobnin-zabbix-app
+
+- service grafana-server restart
+
+Entre no Grafana na URL 
+
+http://IP-SERVIDOR:3000 
+
+O usuário é "admin" e a senha padrão é "admin".
+
+Name: Zabbix
+
+Type: Zabbix
+
+URL: http://IP-Servidor/zabbix/api_jsonrpc.php
+
+Access : Server (default)
+
+Vá em "Zabbix API details":
+
+Username: Admin
+
+Password: zabbix
+
+Trends: Marcado
+
+
+# Enviar Notificações pelo Telegram
+
+- Antes de mais nada, precisamos criar um Bot em nosso Telegram e pegar o seu token:
+
+- Veja mais no link abaixo para ver como criar um bot:
+
+http://web.archive.org/web/20170504031935/https://blog.rodrigolira.net/2015/07/07/criando-um-bot-do-telegram-1/
+
+- Depois de criar, execute esses comandos:
+
+/newbot
+
+/start @testebot
+
+- Execute o comando no terminal de seu Linux:
+
+curl "https://api.telegram.org/bot<TOKEN>/getUpdates"
+
+- Vamos instalar todas as dependências necessárias em seu sistema:
+
+#Ubuntu/Debian:
+
+- apt-get install python3-pip
+
+- CentOS/RHEL:
+
+yum install python3-pip
+
+- Agora, vamos instalar o programa:
+
+pip3 install pyTelegramBotAPI
+
+- Agora, vamos criar o nosso arquivo de configuração com o Token de nosso bot:
+
+vim /usr/lib/zabbix/alertscripts/telegram.sh
+
+============================================================
+
+#!/usr/bin/env python3
+ 
+import telebot,sys
+ 
+BOT_TOKEN='TOKENAQUI'
+DESTINATION=sys.argv[1]
+SUBJECT=sys.argv[2]
+MESSAGE=sys.argv[3]
+ 
+MESSAGE = MESSAGE.replace('/n','\n')
+tb = telebot.TeleBot(BOT_TOKEN)
+tb.send_message(DESTINATION,SUBJECT + '\n' + MESSAGE)
+
+===========================================================
+
+- Depois deixe ele de modo executavel:
+
+chmod +x telegram.sh
+chown -R zabbix telegram.sh
+
+- Depois mande uma mensagem para o bot com esse comando dentro do grupo já cadastrado o seu bot:
+
+/start@testezabbix_bot
+
+- E pege o ID dele pelo comando do curl
+
+- Depois faça o teste enviando uma msg:
+
+./telegram.sh <ID_USER> Teste Mensagem
+
+- Agora temos que cadastrar esse script em nosso Zabbix com esses parâmetros em tipos de mídia:
+
+{ALERT.SENDTO}
+{ALERT.SUBJECT}
+{ALERT.MESSAGE}
+
+- Links de referência:
+
+https://github.com/eternnoir/pyTelegramBotAPI
+https://pypi.python.org/pypi/pyTelegramBotAPI/3.6.0
+
+
+
+
+
+
+
+
+
+
 
 
 
