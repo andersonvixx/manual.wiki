@@ -1,4 +1,4 @@
-Nessa aula, vamos usar o CentOS na instalção via pacotes com o Zabbix 5.0 LTS. Nosso ambiente está assim:
+# Instalação via pacotes no CentOS
 
 ➔ Zabbix 5.0 LTS
 ➔ Sistema CentOS 8
@@ -7,49 +7,51 @@ Nessa aula, vamos usar o CentOS na instalção via pacotes com o Zabbix 5.0 LTS.
 
 Atualize o seu sistema:
 
-yum update
+- yum update
 
 Desabilite o SELinux, editando o arquivo /etc/selinux/config:
 
-vim /etc/selinux/config
+- vim /etc/selinux/config
 
 SELINUX=disabled
 
 Para as configurações terem efeito sem a necessidade de reiniciar o servidor, execute o seguinte comando:
 
-# setenforce 0
+- setenforce 0
 
 Agora, vamos desativar o firewall:
 
-# systemctl stop firewalld ; systemctl disable firewalld
+- systemctl stop firewalld ; systemctl disable firewalld
 
 Agora, vamos instalar as nossas dependências necessárias:
 
-# yum -y install wget vim
 
-# wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+- yum -y install wget vim
 
-# rpm -ivh epel-release-latest-8.noarch.rpm
 
-# rpm -i https://repo.zabbix.com/zabbix/5.0/rhel/8/x86_64/zabbix-release-5.0-1.el8.noarch.rpm
+- wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 
-# yum install zabbix-server-mysql zabbix-web-mysql zabbix-agent zabbix-apache-conf
+- rpm -ivh epel-release-latest-8.noarch.rpm
 
-# rpm -ivh https://repo.mysql.com//mysql80-community-release-el8-1.noarch.rpm
+- rpm -i https://repo.zabbix.com/zabbix/5.0/rhel/8/x86_64/zabbix-release-5.0-1.el8.noarch.rpm
 
-# yum -y install @mysql
+- yum install zabbix-server-mysql zabbix-web-mysql zabbix-agent zabbix-apache-conf
 
-# systemctl start mysqld
+- rpm -ivh https://repo.mysql.com//mysql80-community-release-el8-1.noarch.rpm
 
-# systemctl enable --now mysqld
+- yum -y install @mysql
 
-# systemctl status mysqld
+- systemctl start mysqld
+
+- systemctl enable --now mysqld
+
+- systemctl status mysqld
 
 Agora, vamos configurar a nossa senha do root, e algumas outras configurações básicas de segurança:
 
-# mysql_secure_installation
+- mysql_secure_installation
 
-# mysql -uroot -p
+- mysql -uroot -p
 
 (sem senha criada)!
 
@@ -63,13 +65,13 @@ mysql> quit;
 
 Agora precisamos configurar a base de dados do Zabbix no MySQL e importar os schemas em nosso BD:
 
-# zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix 
+- zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix 
 
 Vamos ativar os serviços do Zabbix no CentOS 
 
 Agora editamos o arquivo de configuração
 
-# vim /etc/zabbix/zabbix_server.conf
+- nano /etc/zabbix/zabbix_server.conf
 
 DBHost=localhost
 DBName=zabbix
@@ -78,15 +80,15 @@ DBPassword=zabbix
 
 Já instalamos a base de dados e do servidor Zabbix. O próximo passo é configurar e instalar a interface web.
 
-# vim /etc/php-fpm.d/zabbix.conf
+- vim /etc/php-fpm.d/zabbix.conf
 
 php_value date.timezone America/Sao_Paulo
 
 Agora, vamos dar um restart em todos os serviços:
 
-# systemctl restart zabbix-server zabbix-agent httpd
+- systemctl restart zabbix-server zabbix-agent httpd
 
-# systemctl enable zabbix-server zabbix-agent httpd
+- systemctl enable zabbix-server zabbix-agent httpd
 
 
 
