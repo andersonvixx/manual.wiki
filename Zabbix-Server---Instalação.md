@@ -124,19 +124,19 @@ Instalação:
 
 Temos que instalar o MariaDB a parte, pois há um bug nos repositórios do Zabbix que não permite a instalação.
 
-# sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
+- sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
 
-# sudo add-apt-repository 'deb [arch=amd64] http://mariadb.mirror.globo.tech/repo/10.5/ubuntu focal main'
+- sudo add-apt-repository 'deb [arch=amd64] http://mariadb.mirror.globo.tech/repo/10.5/ubuntu focal main'
 
-# sudo apt update
+- sudo apt update
 
-# sudo apt install mariadb-server mariadb-client
+- sudo apt install mariadb-server mariadb-client
 
 - Sua senha de acesso ao BD será de seu usuário root, pois nessa versão eles usam o MariaDB no lugar do MySQL.
 
 Instalação do MariaDB:
 
-# mysql -uroot -p
+- mysql -uroot -p
 
 mysql> create database zabbix character set utf8 collate utf8_bin;
 
@@ -144,18 +144,18 @@ mysql> grant all privileges on zabbix.* to zabbix@localhost identified by 'zabbi
 
 mysql> quit;
 
-# zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix
+- zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix
 
 A senha é: zabbix
 
-# vim /etc/zabbix/zabbix_server.conf
+- nano /etc/zabbix/zabbix_server.conf
 
 DBHost=localhost
 DBName=zabbix
 DBUser=zabbix
 DBPassword=zabbix
 
-# vim /etc/apache2/conf-available/zabbix.conf
+- nano /etc/apache2/conf-available/zabbix.conf
 
 - Descomentar a seguinte linha:
 
@@ -167,11 +167,11 @@ DBPassword=zabbix
 
 Agora, vamos dar um restart em todos os serviços:
 
-# systemctl restart zabbix-server zabbix-agent apache2
+- systemctl restart zabbix-server zabbix-agent apache2
 
-# systemctl enable zabbix-server zabbix-agent apache2
+- systemctl enable zabbix-server zabbix-agent apache2
 
-# systemctl status zabbix-server zabbix-agent apache2
+- systemctl status zabbix-server zabbix-agent apache2
 
 Acessar interface Web:
 
