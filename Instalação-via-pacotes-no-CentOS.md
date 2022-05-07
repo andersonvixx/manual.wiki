@@ -7,11 +7,11 @@ Nessa aula, vamos usar o CentOS na instalção via pacotes com o Zabbix 5.0 LTS.
 
 Atualize o seu sistema:
 
-# yum update
+yum update
 
 Desabilite o SELinux, editando o arquivo /etc/selinux/config:
 
-# vim /etc/selinux/config
+vim /etc/selinux/config
 
 SELINUX=disabled
 
