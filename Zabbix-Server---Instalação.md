@@ -194,7 +194,7 @@ do Zabbix Server 5. A nossa configuração é a seguinte:
 
 Vamos baixar o nosso arquivo de instalação chamado de install.sh e rodar com esse comando:
 
-- wget https://raw.githubusercontent.com/Mazuco/Zabbix/master/installdebian10zb5.sh ; bash installdebian10zb5.sh
+- wget https://raw.githubusercontent.com/andersonvixx/manual/main/Scripts/installdebian10zb5.sh ; bash installdebian10zb5.sh
 
 Com esse script, ele vai fazer TODA a instalação do seu Zabbix Server, Agent, e todas as outras configurações de modo fácil e descomplicado.
 
